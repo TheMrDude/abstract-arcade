@@ -8,9 +8,10 @@ import BlockBreaker from '@/games/BlockBreaker'
 import SpaceShooter from '@/games/SpaceShooter'
 import PinballGame from '@/games/PinballGame'
 import FlappyGame from '@/games/FlappyGame'
+import ThisIsTheEnd from '@/games/ThisIsTheEnd'
 import { mrDudeBanner, explorer, rogue, golem, phoenix, wizard, builder } from '@/assets/images'
 
-type GameType = 'menu' | 'snake' | 'pong' | 'breaker' | 'shooter' | 'pinball' | 'flappy'
+type GameType = 'menu' | 'snake' | 'pong' | 'breaker' | 'shooter' | 'pinball' | 'flappy' | 'tite'
 
 function App() {
   const [currentGame, setCurrentGame] = useState<GameType>('menu')
@@ -101,6 +102,9 @@ function App() {
             onBack={() => setCurrentGame('menu')}
             onScoreUpdate={(score) => updateHighScore('flappy', score)}
           />
+        )}
+        {currentGame === 'tite' && (
+          <ThisIsTheEnd onBack={() => setCurrentGame('menu')} />
         )}
       </div>
     )
@@ -345,6 +349,32 @@ function App() {
                 className="w-full bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500"
               >
                 Play Now
+              </Button>
+            </CardContent>
+          </Card>
+          {/* THIS IS THE END */}
+          <Card className="bg-gradient-to-br from-red-950/70 to-orange-950/70 border-2 border-red-700/50 hover:border-orange-500/70 transition-all hover:scale-105 cursor-pointer group md:col-span-2">
+            <CardContent className="p-6">
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <h3 className="text-2xl font-bold text-orange-200 mb-1">
+                    🔥 THIS IS THE END<span className="text-xs text-red-500 ml-1">of web3</span>
+                  </h3>
+                  <p className="text-orange-300/80 text-sm">Vote to REKT the worst Web3 projects</p>
+                </div>
+                <div className="text-4xl">💀</div>
+              </div>
+              <div className="space-y-2 mb-4 text-sm text-orange-200/70">
+                <p>• 16 infamous projects battle it out</p>
+                <p>• Bracket-style elimination tournament</p>
+                <p>• Vote for who deserves to get REKT</p>
+                <p>• Last one standing wins… or loses?</p>
+              </div>
+              <Button
+                onClick={() => setCurrentGame('tite')}
+                className="w-full bg-gradient-to-r from-red-700 to-orange-600 hover:from-red-600 hover:to-orange-500"
+              >
+                Enter the Arena
               </Button>
             </CardContent>
           </Card>
